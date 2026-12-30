@@ -1,0 +1,26 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+# Local assistant and build artifacts
+/docs/toy3-chat/
+/.w63/
+/w/
+/.workbuddy/
+**/local.properties
+
+**/oh_modules/
+**/.hvigor/
+**/.idea/
+**/.appanalyzer/
+**/.test/
+**/.cxx/
+**/.clangd

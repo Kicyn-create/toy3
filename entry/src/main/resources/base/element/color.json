@@ -1,0 +1,136 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#F7F1E6"
+    },
+    {
+      "name": "cream",
+      "value": "#F7F1E6"
+    },
+    {
+      "name": "cream_2",
+      "value": "#FDF9F1"
+    },
+    {
+      "name": "paper",
+      "value": "#FFFDF9"
+    },
+    {
+      "name": "green",
+      "value": "#1C3D35"
+    },
+    {
+      "name": "green_2",
+      "value": "#2D5A4D"
+    },
+    {
+      "name": "green_soft",
+      "value": "#E4EEE7"
+    },
+    {
+      "name": "coral",
+      "value": "#C9563E"
+    },
+    {
+      "name": "coral_deep",
+      "value": "#A9402B"
+    },
+    {
+      "name": "coral_soft",
+      "value": "#FBE9E3"
+    },
+    {
+      "name": "gold",
+      "value": "#E6B95E"
+    },
+    {
+      "name": "gold_soft",
+      "value": "#F8EBD0"
+    },
+    {
+      "name": "gold_bar",
+      "value": "#E7C57E"
+    },
+    {
+      "name": "gold_text",
+      "value": "#9A6A15"
+    },
+    {
+      "name": "ink",
+      "value": "#2B2823"
+    },
+    {
+      "name": "muted",
+      "value": "#7E776B"
+    },
+    {
+      "name": "line",
+      "value": "#E9DFCF"
+    },
+    {
+      "name": "list_line",
+      "value": "#F0E8DA"
+    },
+    {
+      "name": "cream_card_start",
+      "value": "#FFF5E6"
+    },
+    {
+      "name": "cream_card_end",
+      "value": "#F6E6CD"
+    },
+    {
+      "name": "cream_card_border",
+      "value": "#EDDCC2"
+    },
+    {
+      "name": "note_bg",
+      "value": "#FFF8EC"
+    },
+    {
+      "name": "pill_ink_bg",
+      "value": "#EEE8DC"
+    },
+    {
+      "name": "node_bg",
+      "value": "#F5EEE2"
+    },
+    {
+      "name": "alert_border",
+      "value": "#F0CFC5"
+    },
+    {
+      "name": "alert_text",
+      "value": "#9E3C2A"
+    },
+    {
+      "name": "track",
+      "value": "#E3DACA"
+    },
+    {
+      "name": "action_hug",
+      "value": "#FAE6E2"
+    },
+    {
+      "name": "action_nod",
+      "value": "#F8EBD0"
+    },
+    {
+      "name": "action_sway",
+      "value": "#E4EEE7"
+    },
+    {
+      "name": "action_hum",
+      "value": "#ECE7F5"
+    },
+    {
+      "name": "purple",
+      "value": "#8B6CC7"
+    },
+    {
+      "name": "white",
+      "value": "#FFFFFF"
+    }
+  ]
+}

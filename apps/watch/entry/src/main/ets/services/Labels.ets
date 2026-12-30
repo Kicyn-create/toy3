@@ -1,0 +1,38 @@
+export const LABELS: Map<string,string> = new Map<string,string>([
+  ['喝水','Water'],
+  ['阅读','Read'],
+  ['刷牙','Brush'],
+  ['故事时间','Story'],
+  ['妈妈','Mom'],
+  ['爸爸','Dad'],
+  ['福气暖阳','Sunshine'],
+  ['清新薄荷','Mint'],
+  ['星夜童话','Starry night'],
+  ['机芯开机','Power on'],
+  ['蓝牙配网','Bluetooth'],
+  ['连接 Wi-Fi','Wi-Fi'],
+  ['绑定小智 AI','Bind AI'],
+  ['唤醒测试','Wake test'],
+  ['等待配网','Pairing'],
+  ['配网失败','Failed'],
+  ['正在聆听','Listening'],
+  ['正在回答','Speaking'],
+  ['离线 · 仅唤醒','Offline · wake only'],
+  ['温柔姐姐','Warm'],
+  ['活力哥哥','Lively'],
+  ['软萌小羊','Lamb'],
+  ['儿童手表','Child watch'],
+  ['家长手机','Phone'],
+  ['家庭 PC','Family PC'],
+  ['实体小羊','Toy'],
+  ['温柔耐心','Patient'],
+  ['幽默活泼','Playful'],
+  ['循循善诱','Guiding']
+]);
+export const SETUP_EN:string[] = [
+  'Turn on the WS63 / HI-AI module and wait for a yellow light.',
+  'Scan the supplied QR code in WeChat. Enable Bluetooth and select the HI-AI device in StarFish.',
+  'Use 2.4 GHz Wi-Fi in StarFish. Purple means setup failed. Hold the function button for about 3 seconds to change networks.',
+  'Enter the spoken six-digit code at xiaozhi.me. Press the button to repeat it.',
+  'Restart and try the wake word. Green means listening, red means speaking. Press to interrupt. Offline wake only.'
+];
