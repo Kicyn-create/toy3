@@ -3,9 +3,7 @@
     "name": "entry_test",
     "type": "feature",
     "deviceTypes": [
-      "phone",
-      "2in1",
-      "wearable"
+      "phone"
     ],
     "deliveryWithInstall": true,
     "installationFree": false

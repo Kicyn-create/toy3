@@ -136,45 +136,54 @@ struct Index {
     this.role = n;
     this.page = 0;
   }
+  private voiceRequest: number = 0;
   private async resetVoice(): Promise<void> {
+    const request = ++this.voiceRequest;
     clearTimeout(this.limit);
     this.audio = 3;
     await this.voice.close();
-    this.audio = 0;
+    if (request === this.voiceRequest) this.audio = 0;
   }
   onPageHide(): void { this.cancelHold(); this.resetVoice(); }
   private async record(): Promise<void> {
     if (this.audio === 3 || this.audio === 2) return;
     const stop = this.audio === 1;
+    const request = ++this.voiceRequest;
     this.audio = 3;
     try {
       if (stop) {
         clearTimeout(this.limit);
         await this.voice.finish(this.host());
+        if (request !== this.voiceRequest) return;
         this.note = '原声草稿已保存到本机';
         this.audio = 0;
       } else {
         await this.voice.start(this.host());
+        if (request !== this.voiceRequest) return;
         this.audio = 1;
         this.limit = setTimeout(() => { if (this.audio === 1) this.record(); }, 60000);
       }
     } catch {
-      await this.resetVoice();
-      this.note = '录音未保存，请检查麦克风授权及设备支持';
+      if (request !== this.voiceRequest) return;
+      this.audio = 0;
+      this.note = this.t('录音未保存，请检查麦克风授权及设备支持', 'Check microphone permission and recording support');
     }
   }
   private async listen(): Promise<void> {
     if (this.audio === 2) { await this.resetVoice(); return; }
     if (this.audio !== 0) return;
+    const request = ++this.voiceRequest;
     this.audio = 2;
     try {
       await this.voice.play(this.host(), (ok: boolean) => {
+        if (request !== this.voiceRequest) return;
         this.note = ok ? '回放结束' : '无法播放该录音';
         this.resetVoice();
       });
     } catch {
-      await this.resetVoice();
-      this.note = '请先录制一条家长留言';
+      if (request !== this.voiceRequest) return;
+      this.audio = 0;
+      this.note = this.t('请检查录音草稿及设备播放支持', 'Check the recording and playback support');
     }
   }
 

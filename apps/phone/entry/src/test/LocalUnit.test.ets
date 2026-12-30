@@ -1,33 +1,43 @@
-import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium';
+import { describe, it, expect } from '@ohos/hypium';
+import { DemoDevice, SETUP, stars } from '../main/ets/services/ToyDevice';
+import { SETUP_EN } from '../main/ets/services/Labels';
 
 export default function localUnitTest() {
-  describe('localUnitTest', () => {
-    // Defines a test suite. Two parameters are supported: test suite name and test suite function.
-    beforeAll(() => {
-      // Presets an action, which is performed only once before all test cases of the test suite start.
-      // This API supports only one parameter: preset action function.
+  describe('ToyDevice', () => {
+    it('countsEachCompletedHabitOnce', 0, () => {
+      const expected: number[] = [0, 1, 1, 2, 1, 2, 2, 3];
+      for (let mask = 0; mask < expected.length; mask++) {
+        expect(stars(mask)).assertEqual(expected[mask]);
+      }
     });
-    beforeEach(() => {
-      // Presets an action, which is performed before each unit test case starts.
-      // The number of execution times is the same as the number of test cases defined by **it**.
-      // This API supports only one parameter: preset action function.
+
+    it('ignoresBitsOutsideTheThreeDailyHabits', 0, () => {
+      expect(stars(8)).assertEqual(0);
+      expect(stars(13)).assertEqual(2);
     });
-    afterEach(() => {
-      // Presets a clear action, which is performed after each unit test case ends.
-      // The number of execution times is the same as the number of test cases defined by **it**.
-      // This API supports only one parameter: clear action function.
+
+    it('labelsSimulatedCommandsAndPreservesZeroVolume', 0, () => {
+      const device = new DemoDevice();
+      expect(device.command('音量', '0')).assertEqual('模拟 · 音量 0');
     });
-    afterAll(() => {
-      // Presets a clear action, which is performed after all test cases of the test suite end.
-      // This API supports only one parameter: clear action function.
+
+    it('reportsUnavailableDeviceServices', 0, () => {
+      const device = new DemoDevice();
+      expect(device.diagnose()).assertContain('未接入 BLE、MQTT');
     });
-    it('assertContain', 0, () => {
-      // Defines a test case. This API supports three parameters: test case name, filter parameter, and test case function.
-      let a = 'abc';
-      let b = 'b';
-      // Defines a variety of assertion methods, which are used to declare expected boolean conditions.
-      expect(a).assertContain(b);
-      expect(a).assertEqual(a);
+
+    it('keepsDestinationAndPlaybackPositionOnHandoff', 0, () => {
+      const device = new DemoDevice();
+      expect(device.transfer('儿童手表', '08:35')).assertEqual('模拟接续 · 儿童手表 · 08:35');
+    });
+
+    it('providesBothLanguagesForEachSetupStep', 0, () => {
+      expect(SETUP.length).assertEqual(5);
+      expect(SETUP_EN.length).assertEqual(SETUP.length);
+      for (let step = 0; step < SETUP.length; step++) {
+        expect(SETUP[step].trim().length > 0).assertTrue();
+        expect(SETUP_EN[step].trim().length > 0).assertTrue();
+      }
     });
   });
 }
